@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08060c">
+
+    <title>For Precy Anne ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="page">
+
+        <!-- HERO SECTION -->
+        <header class="hero active" id="hero">
+
+            <div class="tape"></div>
+
+            <div class="stamp">
+                ♡
+                <br>
+                for you
+            </div>
+
+            <div class="eyebrow">
+                A little something from my heart
+            </div>
+
+            <h1>
+                Dear <em>Precy Anne,</em>
+            </h1>
+
+            <p class="subtitle">
+                There's something I've been meaning to ask you...
+            </p>
+
+            <p class="music-reminder">
+                ♫ Play the song that reminds me of you first
+                 for better experience hehehe :>
+            </p>
+
+            <button class="primary" type="button" onclick="openPasswordPopup()">
+                Open your little surprise ♡
+            </button>
+
+        </header>
+
+        <div class="password-popup" id="passwordPopup" role="dialog" aria-modal="true" aria-labelledby="passwordTitle">
+            <button class="close-password" type="button" onclick="closePasswordPopup()" aria-label="Close">×</button>
+
+            <h3 id="passwordTitle">What's the password muna kosa :P </h3>
+
+            <p class="password-clue">
+                Clue: Mao ni imong iingon pirme inig makita ko nimo :&gt;
+            </p>
+
+            <form id="passwordForm" onsubmit="checkPassword(event)">
+                <input
+                    id="passwordInput"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Enter the password"
+                    aria-label="Password"
+                >
+
+                <p class="password-error" id="passwordError" aria-live="polite"></p>
+
+                <button class="primary" type="submit">
+                    Unlock ♡
+                </button>
+            </form>
+        </div>
+
+
+        <!-- LOVE LETTER -->
+        <section class="section" id="letter">
+
+            <div class="section-head">
+
+                <div class="eyebrow">
+                    Page One · A Letter For You
+                </div>
+
+                <h2>To my Babi,</h2>
+
+                <p class="intro">
+                    Some feelings are too beautiful to leave unsaid.
+                </p>
+
+            </div>
+
+            <div class="letter-wrap">
+
+                <div class="letter-top">
+                    My dearest Babi,
+                </div>
+
+                <div class="letter-body" id="letterText">
+
+It all started with just simple interactions, every "Hi Churchill!" from you became my inspiration and source of strength.
+You became someone I look forward to after end of shifts, someone I want to know more deeply, and someone I want beside me through all the chapters still waiting to be written.
+You have a way of making ordinary and hard days feel a little softer, a little brighter, and a lot more beautiful.
+
+I don't promise a perfect story naa man gyud nay ups and downs. I can only promise a sincere heart, honest intentions, and the willingness to keep choosing you, one day at a time.
+
+So, Babi, there's one question nga I want to ask...
+
+                </div>
+
+                <div class="signature">
+                    With all my affection ♡
+                    Churchill
+                </div>
+
+            </div>
+
+            <div class="panel-controls">
+                <button class="secondary" type="button" onclick="showSection('hero')">
+                    ← Go Back
+                </button>
+                <button class="primary" type="button" onclick="showSection('gallery')">
+                    Continue to our memories ♡
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- PHOTO GALLERY -->
+        <section class="section" id="gallery">
+
+            <div class="section-head">
+
+                <div class="eyebrow">
+                    Page Two · Little Memories
+                </div>
+
+                <h2>Our Random Moments</h2>
+
+                <p class="intro">
+                    I like me better when I'm with you.
+                </p>
+
+            </div>
+
+
+            <div class="gallery">
+
+                <div class="photo">
+
+                    <div class="photo-frame" id="frame1">
+                        <img src="images/memory1.jpg" alt="Our first memory">
+                    </div>
+
+                    <label>A favorite day</label>
+
+                </div>
+
+
+                <div class="photo">
+
+                    <div class="photo-frame" id="frame2">
+                        <img src="images/memory2.jpg" alt="Our favorite day">
+                    </div>
+
+                    <label>Cute pic with my babi(you) </label>
+
+                </div>
+
+
+                <div class="photo">
+
+                    <div class="photo-frame" id="frame3">
+                        <img src="images/memory3.jpg" alt="Another memory">
+                    </div>
+
+                    <label>Swerte, naka pa picture ka Batman HAHAHAHA</label>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel-controls">
+                <button class="secondary" type="button" onclick="showSection('letter')">
+                    ← Go Back
+                </button>
+                <button class="primary" type="button" onclick="showSection('question')">
+                    See the big question ♡
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- THE BIG QUESTION -->
+        <section class="question" id="question">
+
+            <div class="eyebrow">
+                The Most Important Page
+            </div>
+
+            <div class="love-icon">
+                💌
+            </div>
+
+            <h2>
+                Will You Be My Girlfriend? Tayo?
+            </h2>
+
+            <p>
+                Precy Anne, my Babu,<br>
+                Oo EMO ko, pwede Emo nalang pod ko?
+            </p>
+
+            <div class="answers">
+
+                <button class="primary yes-btn" onclick="sayYes()">
+                    YES, TAYO!!! ♡
+                </button>
+
+                <button class="secondary no-btn" id="noBtn" type="button" onclick="showThinkResult()">
+                    Let me think 🙈
+                </button>
+
+            </div>
+
+            <div class="think-result" id="thinkResult" role="dialog" aria-modal="true" aria-label="Confirm your answer">
+                <button class="close-think" type="button" onclick="closeThinkResult()" aria-label="Close">×</button>
+                <img src="sad-face.svg" alt="A sad face">
+                <h3>No? are you really sure?</h3>
+                <div class="think-actions">
+                    <button class="primary" type="button" onclick="confirmThinkYes()">YES</button>
+                    <button class="secondary" type="button" onclick="confirmThinkNo()">NO</button>
+                </div>
+                <img class="smiling-result" id="smilingResult" src="smiling-face.svg" alt="A smiling face">
+            </div>
+
+            <!-- YES RESPONSE -->
+            <div class="result" id="result">
+                <img class="result-image" src="images/sanji.jpg" alt="Sanji smiling">
+
+                <h3>You just made me the happiest person babu! ❤️</h3>
+
+                <p>
+                    LOCKED IN! Here's to us, to every little adventure,
+                    and to a love we get to write together.
+
+                    I choose you, Babi.
+                    Today and in all the days to come.
+                    Let's grow together ne 💗 
+                </p>
+
+                <div class="reaction-actions">
+                    <button class="primary reaction-button" type="button" onclick="openReactionPopup()">
+                        See my reaction
+                    </button>
+                    <button class="secondary" type="button" onclick="wrapUpProposal()">
+                        Wrap Up
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="reaction-popup" id="reactionPopup" role="dialog" aria-modal="true" aria-label="My reaction">
+                <button class="close-reaction" type="button" onclick="closeReactionPopup()" aria-label="Close">×</button>
+
+                <h3>My reaction</h3>
+
+                <div class="reaction-viewer">
+                    <img id="reactionImage" src="images/sanji1.jpeg" alt="My reaction">
+                </div>
+
+                <div class="reaction-controls">
+                    <button class="secondary" type="button" onclick="previousReaction()">Previous</button>
+                    <span id="reactionCounter">1 / 4</span>
+                    <button class="secondary" type="button" onclick="nextReaction()">Next</button>
+                </div>
+            </div>
+
+            <div class="panel-controls question-back">
+                <button class="secondary" type="button" onclick="showSection('gallery')">
+                    ← Go Back
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            Made with love by Churchill, just for you, Babi. ♡
+
+            <br>
+
+            <span>
+                ALWAYS YOURS, IF YOU'LL HAVE ME
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- BACKGROUND MUSIC -->
+    <div class="music">
+
+        <button onclick="toggleMusic()" id="musicToggle">
+            ▶ YungKai - Blue ♫
+        </button>
+
+    </div>
+
+    <audio id="backgroundMusic" loop>
+        <source src="music/yung-kai-blue.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
